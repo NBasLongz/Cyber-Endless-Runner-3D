@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Cyber Endless Runner 3D</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/main.css?v=20260516-home">
+</head>
+<body>
+<div id="app" aria-label="Cyber Endless Runner 3D canvas"></div>
+
+<main class="game-shell">
+    <section class="hud" aria-label="Game dashboard">
+        <div class="brand-block">
+            <span class="eyebrow">CS105 WebGL Project</span>
+            <h1>Cyber Endless Runner 3D</h1>
+        </div>
+
+        <div class="stat-grid">
+            <article class="stat-card primary">
+                <span>Score</span>
+                <strong id="runner-score">00000</strong>
+            </article>
+            <article class="stat-card">
+                <span>Coins</span>
+                <strong id="coin-count">00</strong>
+            </article>
+            <article class="stat-card">
+                <span>Combo</span>
+                <strong id="combo-count">x1</strong>
+            </article>
+            <article class="stat-card">
+                <span>Speed</span>
+                <strong id="speed-count">7.8 m/s</strong>
+            </article>
+            <article class="stat-card">
+                <span>Camera</span>
+                <strong id="camera-mode">NORMAL</strong>
+            </article>
+            <article class="stat-card">
+                <span>Shield</span>
+                <strong id="shield-count">OFF</strong>
+            </article>
+            <article class="stat-card">
+                <span>Best</span>
+                <strong id="high-score">00000</strong>
+            </article>
+            <article class="stat-card">
+                <span>State</span>
+                <strong id="game-status">MENU</strong>
+            </article>
+        </div>
+
+        <div class="hud-actions">
+            <button id="pause-button" class="icon-button" type="button" title="Pause or resume">II</button>
+            <button id="camera-button" class="icon-button wide" type="button" title="Switch camera preset">Cam</button>
+            <button id="gallery-button" class="icon-button wide" type="button" title="Open graphics demo gallery">Demo</button>
+        </div>
+    </section>
+
+    <aside id="tech-panel" class="tech-panel" aria-label="Graphics checklist">
+        <div class="panel-header">
+            <span class="eyebrow">Checklist Đồ Họa</span>
+            <button id="back-game-button" class="icon-button" type="button" title="Back to game">X</button>
+        </div>
+        <div class="selected-row">
+            <span>Đang chọn</span>
+            <strong id="selected-object">Box</strong>
+        </div>
+        <ul class="checklist">
+            <li>Hình hộp, hình cầu, hình nón, hình trụ, bánh xe</li>
+            <li>Ấm trà được load từ tập tin glTF</li>
+            <li>Load model GLB cho nhân vật/vật cản</li>
+            <li>Camera phối cảnh: chỉnh x/y/z, fov, near, far trong GUI</li>
+            <li>Affine: tịnh tiến, quay, tỉ lệ bằng phím và GUI</li>
+            <li>Ánh sáng môi trường, điểm và định hướng</li>
+            <li>Shadow mapping: castShadow và receiveShadow</li>
+            <li>Texture mapping sẵn và upload ảnh bitmap</li>
+            <li>Texture upload liên kết với object trong gameplay</li>
+            <li>Chuột: click chọn, kéo để tịnh tiến X/Z, Shift+kéo cho Y, lăn để scale</li>
+        </ul>
+        <label class="texture-picker">
+            <span>Áp texture bitmap cho object đang chọn</span>
+            <input id="texture-input" type="file" accept="image/*">
+        </label>
+    </aside>
+
+    <nav class="mobile-controls" aria-label="Touch controls">
+        <button id="touch-left" type="button" aria-label="Move left">&larr;</button>
+        <button id="touch-jump" type="button" aria-label="Jump">&uarr;</button>
+        <button id="touch-right" type="button" aria-label="Move right">&rarr;</button>
+    </nav>
+
+    <div id="feedback-layer" class="feedback-layer" aria-hidden="true"></div>
+
+    <section id="start-overlay" class="overlay">
+        <div class="overlay-content">
+            <div class="lobby-stage" aria-hidden="true">
+                <div class="lobby-coin coin-a"></div>
+                <div class="lobby-coin coin-b"></div>
+                <div class="lobby-coin coin-c"></div>
+                <div class="lobby-robot">
+                    <div class="robot-antenna"></div>
+                    <div class="robot-head">
+                        <span></span>
+                    </div>
+                    <div class="robot-body">
+                        <i></i>
+                    </div>
+                    <div class="robot-arm left"></div>
+                    <div class="robot-arm right"></div>
+                    <div class="robot-leg left"></div>
+                    <div class="robot-leg right"></div>
+                </div>
+                <div class="lobby-platform"></div>
+            </div>
+
+            <div class="overlay-copy">
+                <span class="eyebrow">Three.js / WebGL / JavaScript</span>
+                <h2 id="overlay-title">Cyber Endless Runner 3D</h2>
+                <p id="overlay-text">Three.js/WebGL endless runner with affine transforms, perspective camera, lights, shadows, textures and realtime animation.</p>
+                <div class="overlay-actions">
+                    <button id="start-button" type="button">Start Run</button>
+                    <button id="resume-button" type="button" hidden>Resume</button>
+                    <button id="restart-button" type="button" hidden>Restart</button>
+                    <button id="home-button" type="button" hidden>Home</button>
+                    <button id="gallery-button-overlay" type="button">Demo Gallery</button>
+                </div>
+                <div class="hint-strip">
+                    <span>A/D or &larr;/&rarr;: lane</span>
+                    <span>Space/&uarr;: jump</span>
+                    <span>G: demo gallery</span>
+                    <span>C: camera</span>
+                    <span>H: home</span>
+                    <span>P: pause</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script type="module" src="./dist/app.bundle.js?v=20260516-home"></script>
+</body>
+</html>
